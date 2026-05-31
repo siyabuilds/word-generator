@@ -1,6 +1,6 @@
 # Word Generator
 
-A robust full-stack Next.js application designed to generate and persist dictionary words dynamically. It leverages the OpenAI API for structured word generation and MongoDB for persistence, with fallback mechanics for offline resilience.
+A production-ready Next.js reference architecture demonstrating how to integrate OpenAI Structured Outputs with resilient database caching. While the domain is intentionally simple, the project demonstrates production-focused engineering concerns including schema-validated AI responses, persistent caching, connection management, and graceful degradation strategies.
 
 ## Tech Stack
 
@@ -12,10 +12,10 @@ A robust full-stack Next.js application designed to generate and persist diction
 
 ## Notable Architecture & Features
 
-- **Strict Type Verification**: Uses Zod alongside `openai/helpers/zod` to enforce typed, structured JSON responses from the model. 
-- **Persisted Caching**: Generated responses are cached in MongoDB to prevent redundant LLM latency/costs and enforce a unique constraint on generated words.
-- **Serverless Resilience**: Reuses Mongoose connection pooling efficiently to avoid `OverwriteModelError` and leaking connections during fast-refresh or serverless spins.
-- **Local Fallback**: Includes a static `words.json` dictionary fallback to preserve core operations in the event of upstream API rate limits, outages, or missing credentials.
+- **Schema-Validated AI Responses**: Uses Zod and OpenAI Structured Outputs to guarantee type-safe, predictable model responses.
+- **Persistent Response Cache**: Stores generated words in MongoDB to reduce API costs and improve latency.
+- **Connection Lifecycle Management**: Reuses Mongoose connections safely across serverless executions and development hot reloads.
+- **Graceful Degradation**: Falls back to a local dictionary dataset when external AI services are unavailable.
 
 ## Environment Variables
 
