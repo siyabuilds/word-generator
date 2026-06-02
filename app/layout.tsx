@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
-import { Geist, JetBrains_Mono } from "next/font/google";
+import { Saira, Source_Code_Pro } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const saira = Saira({
   subsets: ["latin"],
+  display: "swap",
+  variable: "--font-saira",
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
+const sourceCodePro = Source_Code_Pro({
   subsets: ["latin"],
+  display: "swap",
+  variable: "--font-source-code-pro",
 });
 
 export const metadata: Metadata = {
@@ -25,9 +27,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${jetbrainsMono.variable} h-full antialiased text-primary-text font-sans`}
+      className={`${saira.variable} ${sourceCodePro.variable} h-full antialiased font-sans`}
     >
-      <body className="min-h-full flex flex-col bg-background selection:bg-accent/30">{children}</body>
+      <body className="min-h-full flex flex-col bg-canvas text-text selection:bg-accent selection:text-white">
+        {children}
+      </body>
     </html>
   );
 }

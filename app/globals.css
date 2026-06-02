@@ -1,39 +1,73 @@
 @import "tailwindcss";
 
 :root {
-  --background: #09090B;
-  --surface: #111113;
-  --surface-elevated: #18181B;
-  --border: #27272A;
-  --primary-text: #FAFAFA;
-  --secondary-text: #A1A1AA;
-  --muted-text: #71717A;
-  --accent: #8B5CF6;
-  --accent-hover: #A78BFA;
-  --success: #22C55E;
-  --warning: #F59E0B;
-  --error: #EF4444;
+  color-scheme: dark;
+  --canvas: #09090b;
+  --canvas-soft: #18181b;
+  --surface: #27272a;
+  --surface-strong: #3f3f46;
+  --text: #fafafa;
+  --muted: #a1a1aa;
+  --line: #3f3f46;
+  --primary: #fafafa;
+  --accent: #3b82f6;
+  --secondary: #60a5fa;
+  --focus: #3b82f6;
+  --code-opacity: 0.15;
 }
 
 @theme inline {
-  --color-background: var(--background);
+  --color-canvas: var(--canvas);
+  --color-canvas-soft: var(--canvas-soft);
   --color-surface: var(--surface);
-  --color-surface-elevated: var(--surface-elevated);
-  --color-border: var(--border);
-  --color-primary-text: var(--primary-text);
-  --color-secondary-text: var(--secondary-text);
-  --color-muted-text: var(--muted-text);
+  --color-surface-strong: var(--surface-strong);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-primary: var(--primary);
   --color-accent: var(--accent);
-  --color-accent-hover: var(--accent-hover);
-  --color-success: var(--success);
-  --color-warning: var(--warning);
-  --color-error: var(--error);
+  --color-secondary: var(--secondary);
 
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-jetbrains-mono);
+  --font-sans: var(--font-saira);
+  --font-mono: var(--font-source-code-pro);
+  --font-display: var(--font-saira);
+
+  --shadow-brutal: 4px 4px 0px 0px var(--accent);
+  --shadow-brutal-hover: 6px 6px 0px 0px var(--accent);
+  --shadow-brutal-line: 4px 4px 0px 0px var(--line);
 }
 
 body {
-  background: var(--background);
-  color: var(--primary-text);
+  color: var(--text);
+  background: var(--canvas);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* Flat design components based on samson.codes */
+
+.glass-panel, .surface-card {
+  position: relative;
+  background: var(--canvas-soft);
+  border: 1px solid var(--line);
+  border-radius: 0px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+  box-shadow: 2px 2px 0px 0px var(--line);
+}
+
+.glass-panel:hover, .surface-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-brutal);
+  border-color: var(--accent);
+}
+
+.glass-card {
+  background: var(--canvas-soft);
+  border: 1px solid var(--line);
+  border-radius: 0px;
 }

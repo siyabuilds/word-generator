@@ -39,11 +39,11 @@ export function WordGenerator() {
   };
 
   return (
-    <div className="w-full max-w-lg mx-auto p-6 md:p-8 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl shadow-sm space-y-8">
+    <div className="w-full max-w-lg mx-auto p-6 md:p-8 glass-panel space-y-8">
       <WordForm onSubmit={fetchWord} loading={loading} />
       
       {error && (
-        <div className="p-4 bg-red-50 dark:bg-red-950/30 text-red-600 dark:text-red-400 text-sm font-medium rounded-lg border border-red-200 dark:border-red-900">
+        <div className="p-4 bg-red-950/30 text-red-400 text-sm font-medium border border-line">
           {error}
         </div>
       )}
